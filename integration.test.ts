@@ -8,7 +8,7 @@ import { ComplianceRegistry } from "../target/types/compliance_registry"; // Gen
 import { getAssociatedTokenAddress } from "@solana/spl-token";
 
 // --- CONFIGURATION ---
-const COMPLIANCE_PROGRAM_ID = new PublicKey("COMPLYb623W7w5vT5Vv2k737Mh4W9p1m5sK8C47A7A7A"); // **REPLACE WITH YOUR DEPLOYED PROGRAM ID**
+const COMPLIANCE_PROGRAM_ID = new PublicKey("JEEVeRJogpj7RZ392sDefdB4azxpTFLF2oQwBwxxDtvU");
 const TOKEN_DECIMALS = 6;
 const TOKEN_AMOUNT = 100 * Math.pow(10, TOKEN_DECIMALS); 
 
