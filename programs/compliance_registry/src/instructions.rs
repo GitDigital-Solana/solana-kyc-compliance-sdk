@@ -1,4 +1,4 @@
-hereuse anchor_lang::prelude::*;
+use anchor_lang::prelude::*;
 
 // Import the ComplianceStatus data structure and KycStatus enum
 use crate::state::{ComplianceStatus, KycStatus};
@@ -64,6 +64,7 @@ pub fn initialize_compliance_status(
     
     // Set the initial state data
     compliance_status.wallet = ctx.accounts.target_wallet.key();
+    compliance_status.authority = ctx.accounts.authority.key();
     compliance_status.status = status;
     compliance_status.valid_until = valid_until;
 

@@ -12,5 +12,3 @@ crate-type = ["cdylib", "lib"]
 [dependencies]
 # Standard Anchor and Solana dependencies
 anchor-lang = { version = "=0.30.0", features = ["init-if-needed"] }
-anchor-spl = { version = "=0.30.0" }
-solana-program = "=1.18.17"
