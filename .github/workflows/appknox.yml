@@ -41,6 +41,8 @@ jobs:
       - name: Find mobile build artifact
         id: mobile_artifact
         shell: bash
+        env:
+          APPKNOX_ACCESS_TOKEN: ${{ secrets.APPKNOX_ACCESS_TOKEN }}
         run: |
           artifact="$(find . -type f \( -name '*.apk' -o -name '*.ipa' \) -print -quit)"
           if [ -n "$artifact" ]; then
@@ -50,10 +52,16 @@ jobs:
             echo "No APK or IPA build artifact found; Appknox mobile scanning is skipped."
             echo "path=" >> "$GITHUB_OUTPUT"
           fi
+          if [ -n "$APPKNOX_ACCESS_TOKEN" ]; then
+            echo "token_configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "APPKNOX_ACCESS_TOKEN is not configured; Appknox scanning is skipped."
+            echo "token_configured=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Appknox GitHub action
         id: appknox
-        if: ${{ secrets.APPKNOX_ACCESS_TOKEN != '' && steps.mobile_artifact.outputs.path != '' }}
+        if: ${{ steps.mobile_artifact.outputs.path != '' && steps.mobile_artifact.outputs.token_configured == 'true' }}
         uses: appknox/appknox-github-action@b7d2bfb2321d5544e97bffcba48557234ab953a4
         with:
           appknox_access_token: ${{ secrets.APPKNOX_ACCESS_TOKEN }}
