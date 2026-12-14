@@ -40,6 +40,8 @@ jobs:
       - name: Locate mobile application
         id: mobile-app
         shell: bash
+        env:
+          APPKNOX_ACCESS_TOKEN: ${{ secrets.APPKNOX_ACCESS_TOKEN }}
         run: |
           app_path="${{ vars.APPKNOX_APP_PATH }}"
           if [ -z "$app_path" ]; then
@@ -47,7 +49,10 @@ jobs:
           fi
 
           echo "path=$app_path" >> "$GITHUB_OUTPUT"
-          if [ -f "$app_path" ]; then
+          if [ -z "$APPKNOX_ACCESS_TOKEN" ]; then
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::APPKNOX_ACCESS_TOKEN is not configured; Appknox scan will be skipped."
+          elif [ -f "$app_path" ]; then
             echo "found=true" >> "$GITHUB_OUTPUT"
             echo "Found mobile application: $app_path"
           else
@@ -56,7 +61,7 @@ jobs:
           fi
 
       - name: Appknox GitHub action
-        if: steps.mobile-app.outputs.found == 'true' && secrets.APPKNOX_ACCESS_TOKEN != ''
+        if: steps.mobile-app.outputs.found == 'true'
         uses: appknox/appknox-github-action@b7d2bfb2321d5544e97bffcba48557234ab953a4
         with:
           appknox_access_token: ${{ secrets.APPKNOX_ACCESS_TOKEN }}
