@@ -7,9 +7,7 @@ cpi = true
 
 [programs.localnet]
 # This defines your program and its ID for the local validator.
-# REPLACE THE PROGRAM_ID BELOW with the actual ID after your first successful deployment.
-# For now, use the same placeholder we used in lib.rs.
-compliance_registry = "COMPLYb623W7w5vT5Vv2k737Mh4W9p1m5sK8C47A7A7A"
+compliance_registry = "4a57KN6godDoe468mai95vXq8grvP5dJzZdYTRXn2qhQ"
 
 [registry]
 # Defines the address for Anchor's program registry (usually left as default).
