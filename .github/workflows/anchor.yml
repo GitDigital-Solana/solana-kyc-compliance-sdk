@@ -14,8 +14,10 @@ jobs:
       - name: Install Anchor
         run: |
           cargo install --git https://github.com/coral-xyz/anchor avm --locked
-          avm install latest
-          avm use latest
+          avm install 0.30.0
+          avm use 0.30.0
+      - name: Verify Anchor version
+        run: anchor --version
       - name: Install dependencies
         run: npm install --prefix sdk/typescript
       - name: Build
