@@ -17,13 +17,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
     - name: Build
       run: cargo build --verbose
     - name: Run tests
       run: cargo test --verbose
             - name: Cache
-  uses: actions/cache@v4.3.0
+  uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
   with:
     # A list of files, directories, and wildcard patterns to cache and restore
     path: 
@@ -42,7 +42,7 @@ jobs:
     # Run the post step to save the cache even if another step before fails
     save-always: # optional, default is false
                       - name: Download a Build Artifact
-  uses: actions/download-artifact@v6.0.0
+  uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6.0.0
   with:
     # Name of the artifact to download. If unspecified, all artifacts for the run are downloaded.
     name: # optional
@@ -61,7 +61,7 @@ jobs:
     # The id of the workflow run where the desired download artifact was uploaded from. If github-token is specified, this is the run that artifacts will be downloaded from.
     run-id: # optional, default is ${{ github.run_id }}
                       - name: Close Stale Issues
-  uses: actions/stale@v10.1.0
+  uses: actions/stale@5f858e3efba33a5ca4407a664cc011ad407f2008 # v10.1.0
   with:
     # Token for the repository. Can be passed in using `{{ secrets.GITHUB_TOKEN }}`.
     repo-token: # optional, default is ${{ github.token }}
@@ -174,7 +174,7 @@ jobs:
     # Only issues with a matching type are processed as stale/closed. Defaults to `[]` (disabled) and can be a comma-separated list of issue types.
     only-issue-types: # optional, default is 
                       - name: Setup .NET Core SDK
-  uses: actions/setup-dotnet@v5.0.0
+  uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d # v5.0.0
   with:
     # Optional SDK version(s) to use. If not provided, will install global.json version when available. Examples: 2.2.104, 3.1, 3.1.x, 3.x, 6.0.2xx
     dotnet-version: # optional
@@ -193,7 +193,7 @@ jobs:
     # Used to specify the path to a dependency file: packages.lock.json. Supports wildcards or a list of file names for caching multiple dependencies.
     cache-dependency-path: # optional
                       - name: First interaction
-  uses: actions/first-interaction@v1.3.0
+  uses: actions/first-interaction@34f15e814fe48ac9312ccf29db4e74fa767cbab7 # v1.3.0
   with:
     # Token for the repository. Can be passed in using {{ secrets.GITHUB_TOKEN }}
     repo-token: 
