@@ -12,7 +12,7 @@ use instructions::*;
 use processor::*;
 
 
-declare_id!("COMPLYb623W7w5vT5Vv2k737Mh4W9p1m5sK8C47A7A7A"); // **PLACEHOLDER: REPLACE WITH YOUR PROGRAM ID**
+declare_id!("4a57KN6godDoe468mai95vXq8grvP5dJzZdYTRXn2qhQ");
 
 #[program]
 pub mod compliance_registry {
