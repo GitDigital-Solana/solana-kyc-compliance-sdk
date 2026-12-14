@@ -1,2 +1,2 @@
 - name: Android Emulator Runner
-  uses: ReactiveCircus/android-emulator-runner@v2.35.0
+  uses: ReactiveCircus/android-emulator-runner@69c8581131285561115a2e413eb0037446bdc2d6 # v2.35.0

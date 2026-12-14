@@ -1,2 +1,2 @@
 - name: awake-action
-  uses: devpolo/awake-action@v1
+  uses: devpolo/awake-action@137cc92ef0b803b830191a74f2d6a8f55232b93b # v1

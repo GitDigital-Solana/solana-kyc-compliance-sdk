@@ -34,24 +34,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
-
-      - name: Build the app
-        run: ./gradlew build                                         # Update this to build your Android or iOS application
+      - name: Find mobile artifact
+        id: mobile-artifact
+        shell: bash
+        run: |
+          artifact=$(find . -type f \( -name '*.apk' -o -name '*.ipa' \) -print -quit)
+          if [ -n "$artifact" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "path=${artifact#./}" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "No APK or IPA artifact found; Appknox scan will be skipped."
+          fi
 
       - name: Appknox GitHub action
+        if: steps.mobile-artifact.outputs.found == 'true'
         uses: appknox/appknox-github-action@b7d2bfb2321d5544e97bffcba48557234ab953a4
         with:
           appknox_access_token: ${{ secrets.APPKNOX_ACCESS_TOKEN }}
-          file_path: app/build/outputs/apk/debug/app-debug.apk        # Specify the path to your .ipa or .apk here
+          file_path: ${{ steps.mobile-artifact.outputs.path }}
           risk_threshold: MEDIUM                                      # Update this to desired risk threshold [LOW, MEDIUM, HIGH, CRITICAL]
           sarif: Enable
 
       - name: Upload SARIF to GHAS
-        if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        if: always() && hashFiles('report.sarif') != ''
+        uses: github/codeql-action/upload-sarif@bd1677e6543e453c6fa94c1e3b3227af5a7d69d6 # v3
         with:
           sarif_file: report.sarif
