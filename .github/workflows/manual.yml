@@ -33,7 +33,7 @@ jobs:
     - name: Send greeting
       run: echo "Hello ${{ inputs.name }}"
             - name: Upload a Build Artifact
-  uses: actions/upload-artifact@v5.0.0
+  uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
   with:
     # Artifact name
     name: # optional, default is artifact
@@ -60,7 +60,7 @@ Minimum 1 day. Maximum 90 days unless changed from the repository settings page.
 
     include-hidden-files: # optional, default is false
                       - name: Setup Go environment
-  uses: actions/setup-go@v6.0.0
+  uses: actions/setup-go@44694675825211faa026b3c33043df3e48a5fa00 # v6.0.0
   with:
     # The Go version to download (if necessary) and use. Supports semver spec and ranges. Be sure to enclose this option in single quotation marks.
     go-version: # optional

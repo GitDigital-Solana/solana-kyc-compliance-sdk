@@ -36,7 +36,7 @@ jobs:
       actions: read           # only required for a private repository by github/codeql-action/upload-sarif to get the Action run status
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
     - name: Execute gradle build
       run: ./gradlew build    # Change this to build your mobile application
@@ -55,11 +55,11 @@ jobs:
         app_file: app-release-unsigned.apk
 
     - name: Upload SARIF file
-      uses: github/codeql-action/upload-sarif@v3
+      uses: github/codeql-action/upload-sarif@bd1677e6543e453c6fa94c1e3b3227af5a7d69d6 # v3
       with:
         sarif_file: Zimperium.sarif
             - name: Setup Node.js environment
-  uses: actions/setup-node@v6.0.0
+  uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
   with:
     # Set always-auth in npmrc.
     always-auth: # optional, default is false
