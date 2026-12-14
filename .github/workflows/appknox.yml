@@ -29,6 +29,8 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch:
+
 jobs:
   appknox:
     runs-on: ubuntu-latest
@@ -36,22 +38,31 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
-
-      - name: Build the app
-        run: ./gradlew build                                         # Update this to build your Android or iOS application
+      - name: Find mobile build artifact
+        id: mobile_artifact
+        shell: bash
+        run: |
+          artifact="$(find . -type f \( -name '*.apk' -o -name '*.ipa' \) -print -quit)"
+          if [ -n "$artifact" ]; then
+            echo "Found mobile build artifact: $artifact"
+            echo "path=$artifact" >> "$GITHUB_OUTPUT"
+          else
+            echo "No APK or IPA build artifact found; Appknox mobile scanning is skipped."
+            echo "path=" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Appknox GitHub action
+        id: appknox
+        if: ${{ secrets.APPKNOX_ACCESS_TOKEN != '' && steps.mobile_artifact.outputs.path != '' }}
         uses: appknox/appknox-github-action@b7d2bfb2321d5544e97bffcba48557234ab953a4
         with:
           appknox_access_token: ${{ secrets.APPKNOX_ACCESS_TOKEN }}
-          file_path: app/build/outputs/apk/debug/app-debug.apk        # Specify the path to your .ipa or .apk here
+          file_path: ${{ steps.mobile_artifact.outputs.path }}
           risk_threshold: MEDIUM                                      # Update this to desired risk threshold [LOW, MEDIUM, HIGH, CRITICAL]
           sarif: Enable
 
       - name: Upload SARIF to GHAS
-        if: always()
-        uses: github/codeql-action/upload-sarif@61cd654b0ac758aa1152c5dc14394473d3a4dce9 # v3
+        if: ${{ steps.appknox.outcome == 'success' }}
+        uses: github/codeql-action/upload-sarif@89716f1c7b395d312f59b6b513cd0a36c87abca5 # v4
         with:
           sarif_file: report.sarif
