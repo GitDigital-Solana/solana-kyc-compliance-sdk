@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Install Anchor
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           cargo install --git https://github.com/coral-xyz/anchor avm --locked
           avm install latest
